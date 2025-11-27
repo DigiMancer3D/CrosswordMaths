@@ -1,15 +1,15 @@
-# CrosswordMaths
-Auto-Generated Math styled Crosswords
+# Dungeon Cross-Answers
+Auto-Generated Mathematical Dungeon Styled Cross-Answers
 <hr>
 
 ## Ubuntu Setup
 cd /path/to/your/folder          
-chmod +x crosswordmaths.py
+chmod +x DungeonCrossAnswers.py
 
 sudo apt update
 sudo apt install python3-pyqt6
 
-python3 math_crossword_gui.py
+python3 DungeonCrossAnswers.py
 
 <hr>
 
