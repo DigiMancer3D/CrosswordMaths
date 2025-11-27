@@ -19,7 +19,7 @@ class DigitCell(QLineEdit):
         self.number = number
         self.setMaxLength(1)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setFont(QFont("Monospace", 24, QFont.Weight.Bold))
+        self.setFont(QFont("Monospace", 18, QFont.Weight.Bold))
         self.setFixedSize(64, 64)
         self.default_style = "QLineEdit {background:#222; color:white; border:3px solid #555; border-radius:8px;}"
         self.setStyleSheet(self.default_style)
@@ -36,7 +36,7 @@ class DigitCell(QLineEdit):
 class MathCrosswordFinal(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Math Crossword – Weaving & Connected")
+        self.setWindowTitle("Dungeon Cross-Answers")
         self.resize(1000, 1050)
         self.setStyleSheet("background:#111;")
 
@@ -44,7 +44,7 @@ class MathCrosswordFinal(QWidget):
         layout.setContentsMargins(20,20,20,20)
         layout.setSpacing(20)
 
-        title = QLabel("MATH CROSSWORD – Weaving Puzzle")
+        title = QLabel("Dungeon Cross-Answers")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setFont(QFont("Sans", 34, QFont.Weight.Bold))
         title.setStyleSheet(f"color:{MINT};")
@@ -75,7 +75,7 @@ class MathCrosswordFinal(QWidget):
         reveal_btn = QPushButton("Show Solution")
         for b, col in zip((new_btn, reveal_btn), (MINT, "#ff6b6b")):
             b.setFont(QFont("Sans", 18, QFont.Weight.Bold))
-            b.setFixedHeight(70)
+            b.setFixedHeight(50)
             b.setStyleSheet(f"background:{col}; color:black; border-radius:12px;")
             btns.addWidget(b)
         layout.addLayout(btns)
@@ -124,7 +124,7 @@ class MathCrosswordFinal(QWidget):
         self.is_completed = False
         self.difficulty = max(1, self.stats["completed"] // 20 + 1)
         self.generate_weaving_puzzle()
-        self.clue_label.setText("Click any numbered square to begin")
+        self.clue_label.setText("Click a numbered cell to begin")
 
     def is_connected(self, all_white, grid):
         if not all_white:
@@ -436,7 +436,7 @@ class MathCrosswordFinal(QWidget):
 
     def check_completion(self):
         if all(self.cells[pos].text() == self.solution[pos] for pos in self.cells):
-            self.clue_label.setText(f"<b style='color:{MINT}; font-size:36pt;'>PUZZLE COMPLETE!</b>")
+            self.clue_label.setText(f"<b style='color:{MINT}; font-size:36pt;'>BOOM! You Rock! Puzzle FINISHED!</b>")
             if not self.used_solve:
                 self.stats["completed"] += 1
                 self.stats["streak"] += 1
